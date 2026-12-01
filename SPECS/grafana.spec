@@ -18,7 +18,7 @@
 
 Name:             grafana
 Version:          12.4.3
-Release:          3%{?dist}.11
+Release:          3%{?dist}.12
 Summary:          Metrics dashboard and graph editor
 License:          AGPL-3.0-only
 URL:              https://grafana.org
@@ -96,6 +96,8 @@ Patch1004:        1004-vendor-fix-idna-unicode-version-gate.patch
 Patch1005:        1005-vendor-fix-CVE-2026-116591.patch
 # https://github.com/golang/net/commit/28247830e9fb37184c6be718f483a0c7d0949022
 Patch1006:        1006-vendor-fix-CVE-2026-78660.patch
+# https://github.com/golang/net/commit/57f4235f83712a299328015548240512213a3852
+Patch1007:        1007-vendor-fix-CVE-2026-78659.patch
 
 %if 0%{?fedora} >= 45 || 0%{?rhel} >= 10
 ExcludeArch: %{ix86}
@@ -936,6 +938,7 @@ SELinux policy module supporting grafana
 %patch -P 1004 -p1
 %patch -P 1005 -p1
 %patch -P 1006 -p1
+%patch -P 1007 -p1
 
 
 %build
@@ -1168,6 +1171,10 @@ done
 %ghost %verify(not md5 size mode mtime) %{_sharedstatedir}/selinux/*/active/modules/200/grafana
 
 %changelog
+* Sat Nov 21 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 12.4.3-3.12
+- CVE-2026-78659 grafana: net/http: Denial of Service via HTTP/2 trailer header memory exhaustion
+- Resolves RHEL-310663: CVE-2026-78659
+
 * Thu Nov 19 2026 Lauren Chilton <lchilton@redhat.com> - 12.4.3-3.11
 - Resolves: RHEL-302970: CVE-2026-111000
 
