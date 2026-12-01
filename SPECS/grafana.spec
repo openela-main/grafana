@@ -28,7 +28,7 @@
 
 Name:             grafana
 Version:          9.2.10
-Release:          40%{?dist}
+Release:          41%{?dist}
 Summary:          Metrics dashboard and graph editor
 License:          AGPLv3
 URL:              https://grafana.org
@@ -110,6 +110,8 @@ Patch1004:        1004-vendor-fix-idna-unicode-version-gate.patch
 Patch1005:        1005-vendor-fix-CVE-2026-116591.patch
 # https://github.com/golang/net/commit/28247830e9fb37184c6be718f483a0c7d0949022
 Patch1006:        1006-vendor-fix-CVE-2026-78660.patch
+# https://github.com/golang/net/commit/57f4235f83712a299328015548240512213a3852
+Patch1007:        1007-vendor-fix-CVE-2026-78659.patch
 
 # Intersection of go_arches and nodejs_arches
 ExclusiveArch:    %{grafana_arches}
@@ -802,6 +804,7 @@ cp -p %{SOURCE8} %{SOURCE9} %{SOURCE10} SELinux
 %patch -P 1004 -p1
 %patch -P 1005 -p1
 %patch -P 1006 -p1
+%patch -P 1007 -p1
 
 
 %build
@@ -1040,6 +1043,10 @@ fi
 %{_datadir}/selinux/*/grafana.pp
 
 %changelog
+* Tue Nov 24 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 9.2.10-41
+- CVE-2026-78659 grafana: net/http: Denial of Service via HTTP/2 trailer header memory exhaustion
+- Resolves RHEL-307555
+
 * Mon Nov 23 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 9.2.10-40
 - CVE-2026-78660 grafana: net/http: HTTP response smuggling via malformed HTTP/2 framing headers
 - Resolves RHEL-306791
