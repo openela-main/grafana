@@ -28,7 +28,7 @@
 
 Name:             grafana
 Version:          9.2.10
-Release:          41%{?dist}
+Release:          42%{?dist}
 Summary:          Metrics dashboard and graph editor
 License:          AGPLv3
 URL:              https://grafana.org
@@ -100,6 +100,8 @@ Patch22:          0022-fix-CVE-2026-15815.patch
 # https://github.com/grafana/grafana/commit/09a3e924a59cc14725b88282d3b0dfe6ab3ec9be
 Patch23:          0023-fix-CVE-2026-17183.patch
 Patch24:          0024-fix-CVE-2026-9703.patch
+# https://github.com/grafana/grafana/commit/9f00c3a1e1e7fc88821e6abfee156f829801a752
+Patch25:          0025-fix-CVE-2026-88965.patch
 
 # Patches affecting the vendor tarball
 Patch1001:        1001-vendor-patch-removed-backend-crypto.patch
@@ -793,6 +795,7 @@ cp -p %{SOURCE8} %{SOURCE9} %{SOURCE10} SELinux
 %patch -P 22 -p1
 %patch -P 23 -p1
 %patch -P 24 -p1
+%patch -P 25 -p1
 
 %patch -P 1001 -p1
 %if %{enable_fips_mode}
@@ -1043,6 +1046,9 @@ fi
 %{_datadir}/selinux/*/grafana.pp
 
 %changelog
+* Thu Dec 10 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 9.2.10-42
+- CVE-2026-88965 grafana: Signup could grant pending organization invitations without proof of email ownership
+
 * Tue Nov 24 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 9.2.10-41
 - CVE-2026-78659 grafana: net/http: Denial of Service via HTTP/2 trailer header memory exhaustion
 - Resolves RHEL-307555
