@@ -18,7 +18,7 @@
 
 Name:             grafana
 Version:          12.4.3
-Release:          3%{?dist}.12
+Release:          3%{?dist}.13
 Summary:          Metrics dashboard and graph editor
 License:          AGPL-3.0-only
 URL:              https://grafana.org
@@ -87,6 +87,8 @@ Patch20:          0020-fix-CVE-2026-102589.patch
 Patch21:          0021-fix-CVE-2026-106475.patch
 # https://github.com/grafana/grafana/commit/9689e9f44d9e2680534492cbc996594ab70e6a6e
 Patch22:          0022-fix-CVE-2026-111000.patch
+# https://github.com/grafana/grafana/commit/dd048682186c9121170eee6d4d0a78bb03a93285
+Patch23:          0023-fix-CVE-2026-33379.patch
 
 # Patches affecting the vendor tarball
 Patch1001:        1001-vendor-patch-removed-backend-crypto.patch
@@ -929,6 +931,7 @@ SELinux policy module supporting grafana
 %patch -P 20 -p1
 %patch -P 21 -p1
 %patch -P 22 -p1
+%patch -P 23 -p1
 
 %patch -P 1001 -p1
 # x/crypto/pbkdf2 delegates to crypto/pbkdf2; use the toolchain's FIPS support.
@@ -1171,6 +1174,10 @@ done
 %ghost %verify(not md5 size mode mtime) %{_sharedstatedir}/selinux/*/active/modules/200/grafana
 
 %changelog
+* Wed Dec 09 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 12.4.3-3.13
+- CVE-2026-33379 grafana: grafana: Information disclosure via missing authorization on dashboard snapshots
+- Resolves: RHEL-327829: CVE-2026-33379
+
 * Sat Nov 21 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 12.4.3-3.12
 - CVE-2026-78659 grafana: net/http: Denial of Service via HTTP/2 trailer header memory exhaustion
 - Resolves RHEL-310663: CVE-2026-78659
