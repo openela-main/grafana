@@ -18,7 +18,7 @@
 
 Name:             grafana
 Version:          12.4.3
-Release:          3%{?dist}.13
+Release:          3%{?dist}.15
 Summary:          Metrics dashboard and graph editor
 License:          AGPL-3.0-only
 URL:              https://grafana.org
@@ -89,6 +89,10 @@ Patch21:          0021-fix-CVE-2026-106475.patch
 Patch22:          0022-fix-CVE-2026-111000.patch
 # https://github.com/grafana/grafana/commit/dd048682186c9121170eee6d4d0a78bb03a93285
 Patch23:          0023-fix-CVE-2026-33379.patch
+# https://github.com/grafana/grafana/commit/c1c85d258f7d85a095c7d7321e04ad8c54988789
+Patch24:          0024-fix-CVE-2026-88965.patch
+# https://github.com/grafana/grafana/commit/1f855f700a2b7a9991b43935ae795031b13f383f
+Patch25:          0025-fix-CVE-2026-107561.patch
 
 # Patches affecting the vendor tarball
 Patch1001:        1001-vendor-patch-removed-backend-crypto.patch
@@ -932,6 +936,8 @@ SELinux policy module supporting grafana
 %patch -P 21 -p1
 %patch -P 22 -p1
 %patch -P 23 -p1
+%patch -P 24 -p1
+%patch -P 25 -p1
 
 %patch -P 1001 -p1
 # x/crypto/pbkdf2 delegates to crypto/pbkdf2; use the toolchain's FIPS support.
@@ -1174,6 +1180,14 @@ done
 %ghost %verify(not md5 size mode mtime) %{_sharedstatedir}/selinux/*/active/modules/200/grafana
 
 %changelog
+* Mon Dec 14 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 12.4.3-3.15
+- CVE-2026-107561 grafana: Contact point test could leak stored notification credentials
+- Resolves: RHEL-305905: CVE-2026-107561
+
+* Sat Dec 12 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 12.4.3-3.14
+- CVE-2026-88965 grafana: Signup could grant pending organization invitations without proof of email ownership
+- Resolves: RHEL-315759: CVE-2026-88965
+
 * Wed Dec 09 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 12.4.3-3.13
 - CVE-2026-33379 grafana: grafana: Information disclosure via missing authorization on dashboard snapshots
 - Resolves: RHEL-327829: CVE-2026-33379
